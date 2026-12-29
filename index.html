@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hemex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+</html>
+<body>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <button class="brand" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.7 9l6.5 3-6.5 3-2.7 6.2L9.3 15 2.8 12l6.5-3L12 2.8Z"/><path d="m18.4 2 .8 1.8L21 4.6l-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8Z"/></svg></span><span>Hemex</span></button>
+    <button class="new-chat" id="newChat">＋ <span>New chat</span></button>
+    <nav class="side-nav">
+      <button data-tab="chat" aria-selected="true"><span>◌</span> Chat</button>
+      <button data-tab="storyboard" aria-selected="false"><span>▤</span> Storyboard</button>
+      <button data-tab="productAd" aria-selected="false"><span aria-hidden="true">▣</span> Product Ad</button>
+      <button data-tab="book" aria-selected="false"><span>▧</span> Library</button>
+      <button data-tab="images" aria-selected="false"><span>▧</span> Images</button>
+      <button data-tab="notes" aria-selected="false"><span>▱</span> Notes</button>
+    </nav>
+    <button id="settingsOpen" class="settings-nav" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="m19.2 13.5 1.1.9-1.3 2.3-1.4-.5a7.7 7.7 0 0 1-1.6.9l-.3 1.5h-2.7l-.3-1.5a7.7 7.7 0 0 1-1.6-.9l-1.4.5-1.3-2.3 1.1-.9a6.6 6.6 0 0 1 0-1.8l-1.1-.9 1.3-2.3 1.4.5a7.7 7.7 0 0 1 1.6-.9l.3-1.5h2.7l.3 1.5a7.7 7.7 0 0 1 1.6.9l1.4-.5 1.3 2.3-1.1.9a6.6 6.6 0 0 1 0 1.8Z"/></svg><span>Settings</span></button>
+    <div class="sidebar-bottom"><span id="profileAvatar" class="profile-avatar" aria-hidden="true">✦</span><span>Creator profile</span></div>
+  </aside>
+  <button id="sidebarReopen" class="sidebar-reopen" type="button" aria-label="Toggle sidebar" aria-expanded="false"><svg class="brand-toggle-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.7 9l6.5 3-6.5 3-2.7 6.2L9.3 15 2.8 12l6.5-3L12 2.8Z"/><path d="m18.4 2 .8 1.8L21 4.6l-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8Z"/></svg></button>
+  <button id="drawerScrim" class="drawer-scrim" type="button" aria-label="Close navigation" tabindex="-1"></button>
+
+  <main class="main-area">
+    <section id="chat" class="panel chat-panel">
+      <div class="welcome" id="welcome">
+        <span class="eyebrow">YOUR CREATIVE SPACE</span>
+        <h1>Where should we start?</h1>
+        <p>Bring an idea, a draft, or an image. We can shape it together.</p>
+      </div>
+      <div id="log" aria-live="polite" aria-label="Conversation"></div>
+      <form id="chatForm" class="composer">
+        <div id="composerAttachment" class="composer-attachment" hidden>
+          <img id="thumb" alt="Attached image">
+          <div class="attachment-actions">
+            <button id="editAttachment" type="button" aria-label="Edit attached image" title="Edit image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.2-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Zm10.5-13.5 3 3"/></svg></button>
+            <button id="removeAttachment" type="button" aria-label="Remove attached image" title="Remove image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          </div>
+        </div>
+        <textarea id="prompt" rows="1" placeholder="Ask anything or describe an idea…" aria-label="Message" autocomplete="off"></textarea>
+        <div class="composer-bottom">
+          <div class="composer-tools">
+            <label class="attach-button" title="Attach an image" aria-label="Attach image">＋<input id="file" type="file" accept="image/*" hidden></label>
+            <button type="button" class="suggestion" data-prompt="mentor: i am agree with you">Writing</button>
+            <button type="button" class="suggestion" data-prompt="code: fetch data">Code</button>
+            <button type="button" class="suggestion" data-prompt="blueprint: a study planner app">Plan</button>
+          </div>
+          <div class="composer-actions">
+            <select id="voiceLanguage" class="voice-language" aria-label="Dictation language" title="Dictation language"><option value="en-US">EN</option><option value="hi-IN">हिं</option></select>
+            <button id="micButton" class="mic-button" type="button" aria-label="Start voice dictation" aria-pressed="false" title="Start voice dictation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></svg></button>
+            <button class="send-button" aria-label="Send message">↑</button>
+          </div>
+        </div>
+      </form>
+      <p class="quiet-note">Your creative tools work right here in your browser.</p>
+    </section>
+
+    <section id="storyboard" class="panel tool-panel" hidden>
+      <div class="section-heading"><span class="eyebrow">PLAN A VIDEO</span><h1>Storyboard</h1><p>Turn your idea into scenes, then preview the voiceover.</p></div>
+      <textarea id="script" rows="4" placeholder="One scene per line or sentence (up to 12)" aria-label="Story"></textarea>
+      <button id="makeBoard" class="primary">Make storyboard</button><div id="cards" class="grid"></div><div id="slide"></div>
+      <div class="row"><button id="prev">Previous</button><button id="play">Play voiceover</button><button id="halt">Stop</button><button id="next">Next</button><span id="count"></span></div>
+    </section>
+
+    <section id="productAd" class="panel tool-panel ad-panel" hidden>
+      <div class="section-heading"><span class="eyebrow">PRODUCT STUDIO</span><h1>Product Ad Maker</h1><p>Build a short product video from your images and a shot plan.</p></div>
+      <div class="ad-form">
+        <div class="ad-field ad-assets"><span class="setting-label">Product images <small>1–4 images</small></span>
+          <div class="row"><button id="adUpload" type="button">Upload images</button><button id="adSnap" type="button">Snap a photo</button></div>
+          <input id="adFiles" type="file" accept="image/*" multiple hidden><input id="adCamera" type="file" accept="image/*" capture="environment" hidden>
+          <div id="adThumbnails" class="ad-thumbnails" aria-live="polite"></div>
+        </div>
+        <div class="ad-fields">
+          <label>Product name<input id="adName" maxlength="100" placeholder="e.g. Citrus water bottle"></label>
+          <label>Key message<input id="adMessage" maxlength="200" placeholder="e.g. Keeps drinks cold all day"></label>
+          <label>Format<select id="adFormat"><option value="9:16">9:16 · Vertical</option><option value="1:1">1:1 · Square</option><option value="16:9">16:9 · Wide</option></select></label>
+          <label>Duration<select id="adDuration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></label>
+          <label>Character / presenter<select id="adPresenter"><option value="hands">Hands only</option><option value="studio">Studio host</option><option value="lifestyle">Lifestyle creator</option><option value="none">Product only</option></select></label>
+          <label>Audio<select id="adAudio"><option>Auto</option><option>Voice</option><option>Music</option><option>Silent</option></select></label>
+        </div>
+        <div class="row"><button id="generateAd" class="primary" type="button">Generate Video</button><button id="makeAdPlan" type="button">View shot plan</button></div>
+        <div id="adProgressArea" class="ad-progress" hidden><progress id="adProgress" aria-label="Video generation progress"></progress><output id="adStatus" role="status" aria-live="polite"></output><div class="row"><button id="cancelAd" type="button">Cancel</button><button id="retryAd" type="button" hidden>Retry</button></div></div>
+      </div>
+      <section id="adPlanArea" class="ad-results" hidden>
+        <div class="row between"><h2>Shot plan</h2><div class="row"><button id="copyAdPlan" type="button">Copy</button><button id="saveAdPlan" type="button">Save to notes</button></div></div>
+        <div id="adShots" class="ad-shots"></div>
+        <div class="row"><button id="previewAd" type="button">Play scene preview</button></div>
+        <div id="adPreview" class="ad-preview" hidden><div id="adPreviewFrame" class="ad-preview-frame"><img id="adPreviewImage" alt="Product scene preview"><div class="ad-preview-caption"><span id="adPreviewScene"></span><strong id="adPreviewText"></strong></div></div>
+          <div class="row"><button id="adStop" type="button">Stop preview</button><output id="adPreviewCount"></output></div>
+        </div>
+        <div id="adVideoResult" class="ad-video-result" hidden>
+          <h2 id="adVideoTitle">Video preview</h2><p id="adVideoNote"></p>
+          <video id="adVideo" controls playsinline loop></video>
+          <div class="row"><a id="downloadAd" class="ad-download" download>Download video</a></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="book" class="panel tool-panel" hidden>
+      <div class="section-heading"><span class="eyebrow">YOUR LIBRARY</span><h1>Book &amp; Doc</h1><p>Draft a document and make it your own.</p></div>
+      <div class="controls row"><select id="docType" aria-label="Document type"><option>Comic</option><option>Story</option><option>Shayari</option><option>Essay</option><option>Application</option><option>Letter</option></select><input id="docTitle" placeholder="Title or subject" aria-label="Title or subject"><input id="docName" placeholder="Your name or hero" aria-label="Name"><textarea id="docDetails" rows="2" placeholder="Details" aria-label="Details"></textarea><button id="makeDoc" class="primary">Build</button><button id="printDoc">Print / Save PDF</button></div>
+      <div class="controls" id="docActions"></div><article id="doc" contenteditable="true"><p>Build a document, then edit it here.</p></article>
+    </section>
+
+    <section id="images" class="panel image-studio" aria-labelledby="studioTitle" hidden>
+      <div class="studio-inner">
+        <header class="studio-heading">
+          <div class="studio-kicker"><span class="studio-spark" aria-hidden="true">✦</span> Hemex</div>
+          <h1 id="studioTitle">Image Studio</h1>
+          <p>Explore a look, add a photo, or bring an idea to life.</p>
+        </header>
+        <nav id="studioCategories" class="studio-categories" aria-label="Image template categories"></nav>
+        <div id="studioResults" class="studio-results" hidden>
+          <div class="studio-section-title"><h2>Your latest image</h2></div>
+          <div id="studioResultContent"></div>
+        </div>
+        <div class="studio-section-title"><h2>Explore templates</h2><span>Choose a starting point</span></div>
+        <div id="studioCards" class="studio-cards">
+          <button id="studioHero" class="studio-hero" type="button">
+            <span class="studio-hero-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="4"/><path d="m6 22 7-7 5 5 3-3 5 5"/><circle cx="21" cy="12" r="2"/></svg></span>
+            <strong>Start with an idea or photo</strong>
+            <span>Upload a reference or describe your image below</span>
+            <small>＋ Add a photo</small>
+          </button>
+          <div id="studioTemplates" class="studio-templates"></div>
+        </div>
+        <div class="studio-compose-wrap">
+          <form id="studioForm" class="studio-composer">
+            <div id="studioReference" class="studio-reference" hidden>
+              <img id="studioReferencePreview" alt="Reference photo">
+              <span>Reference photo</span>
+              <button id="studioEditReference" type="button">Edit</button>
+              <button id="studioRemoveReference" type="button" aria-label="Remove reference photo">×</button>
+            </div>
+            <textarea id="studioPrompt" rows="2" maxlength="12000" placeholder="Describe your image" aria-label="Describe your image"></textarea>
+            <div class="studio-compose-tools">
+              <button id="studioAttach" class="studio-round" type="button" aria-label="Attach a reference photo" title="Attach a photo">＋</button>
+              <input id="studioFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <span class="studio-badge">▧ <span>Images</span></span>
+              <label class="studio-ratio"><span class="sr-only">Aspect ratio</span>
+                <select id="studioAspect" aria-label="Aspect ratio">
+                  <option value="1:1">1:1</option><option value="16:9">16:9</option><option value="9:16">9:16</option>
+                  <option value="4:3">4:3</option><option value="3:4">3:4</option><option value="3:2">3:2</option><option value="2:3">2:3</option>
+                </select>
+              </label>
+              <button id="studioGenerate" class="studio-generate" type="submit" aria-label="Generate image" title="Generate image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+            </div>
+          </form>
+          <output id="studioStatus" class="studio-status" aria-live="polite"></output>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="panel tool-panel" hidden>
+      <div class="section-heading"><span class="eyebrow">KEEP YOUR IDEAS</span><h1>Notes</h1><p>Save thoughts and drafts for later.</p></div>
+      <textarea id="noteText" rows="3" placeholder="Write a note" aria-label="Note"></textarea><button id="addNote" class="primary">Save note</button><div id="noteList"></div>
+    </section>
+  </main>
+
+  <dialog id="editor" class="image-editor" aria-labelledby="editorTitle">
+    <header class="image-editor-header">
+      <div class="editor-heading">
+        <button id="closeEditor" class="editor-icon" type="button" aria-label="Close image editor" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></button>
+        <h2 id="editorTitle">Image editor</h2>
+      </div>
+      <div class="editor-header-actions">
+        <button id="editorUndo" class="editor-icon" type="button" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button>
+        <button id="editorRedo" class="editor-icon" type="button" aria-label="Redo" title="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button>
+        <div class="editor-more-wrap">
+          <button id="editorMore" class="editor-icon" type="button" aria-label="More image options" aria-expanded="false" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+          <div id="editorMenu" class="editor-menu" hidden>
+            <button id="download" type="button">Download image</button>
+            <button id="editorReset" type="button">Reset image</button>
+            <button id="aiGenerate" type="button">Generate new image</button>
+          </div>
+        </div>
+        <button id="apply" class="editor-done" type="button">Done</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="rail" aria-label="Image editing tools">
+        <button data-tool="select" type="button" aria-pressed="true" title="Select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m12-4v3a1 1 0 0 1-1 1h-3"/></svg><span>Select</span></button>
+        <button data-tool="erase" type="button" title="Erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 14 9-10 7 7-9 10H9l-5-5a1.5 1.5 0 0 1 0-2Zm4-4 7 7m-4 4h9"/></svg><span>Erase</span></button>
+        <button data-tool="style" type="button" title="Style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20c4 0 5-1 6-4L20 6l-3-3L7 13c-3 1-4 3-3 7Z"/></svg><span>Style</span></button>
+        <button data-tool="resize" type="button" title="Resize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg><span>Resize</span></button>
+        <div id="resizeOptions" class="editor-tool-options" hidden><label for="width">Width</label><input id="width" type="number" min="50" max="4000" aria-label="Resize width in pixels"><button id="resizeApply" type="button">Apply</button></div>
+        <button data-tool="describe" type="button" title="Describe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>Describe</span></button>
+      </aside>
+      <div class="editor-main">
+        <div class="stage"><canvas id="canvas" aria-label="Image editing canvas"></canvas><div id="selection" hidden></div></div>
+        <div id="styles" class="style-options" hidden></div>
+        <output id="info" aria-live="polite"></output>
+        <div class="editor-prompt">
+          <button id="editorAttach" class="editor-icon" type="button" aria-label="Choose another image" title="Choose image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <input id="editorFile" type="file" accept="image/*" hidden>
+          <input id="imagePrompt" type="text" placeholder="Describe your edit" aria-label="Describe your edit">
+          <button id="aiEdit" class="editor-send" type="button" aria-label="Send edit request" title="Send edit request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+    <div class="settings-header"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" type="button" aria-label="Close settings">×</button></div>
+    <div class="settings-scroll">
+      <section class="settings-group"><h3>Account</h3>
+        <button class="setting-item" data-setting="usage" type="button"><span>Usage limits</span><small id="usageSummary">This session</small></button>
+        <button class="setting-item" data-setting="upgrade" type="button"><span>Upgrade to Google AI Plus</span><small>Information</small></button>
+      </section>
+      <section class="settings-group"><h3>Preferences</h3>
+        <label class="setting-item"><span>Personal Intelligence</span><input id="personalIntelligence" type="checkbox"></label>
+        <p class="setting-description">Include your imported memory in live chat requests when enabled.</p>
+        <button class="setting-item" data-setting="avatar" type="button"><span>Avatar</span><span id="avatarSummary">Default</span></button>
+        <details class="setting-details"><summary>Theme <span id="themeSummary">System</span></summary><div class="theme-options" role="group" aria-label="Theme">
+          <label><input type="radio" name="theme" value="light"> Light</label><label><input type="radio" name="theme" value="dark"> Dark</label><label><input type="radio" name="theme" value="system"> System</label>
+        </div></details>
+        <button class="setting-item" data-setting="tasks" type="button"><span>Task settings</span><small>Defaults</small></button>
+        <button class="setting-item" data-setting="browser" type="button"><span>Browser</span><small>Link behavior</small></button>
+        <label class="setting-item"><span>Developer Mode</span><input id="developerMode" type="checkbox"></label>
+        <button class="setting-item" data-setting="shortcuts" type="button"><span>Keyboard shortcuts</span><kbd>Ctrl+/</kbd></button>
+        <div class="settings-section"><label for="settingsVoiceLanguage">Default voice dictation language</label><select id="settingsVoiceLanguage"><option value="en-US">English</option><option value="hi-IN">Hindi</option></select></div>
+      </section>
+      <section class="settings-group"><h3>Data and privacy</h3>
+        <button class="setting-item" data-setting="memory" type="button"><span>Import memory to Gemini</span><small>Local import</small></button>
+        <button class="setting-item" data-setting="links" type="button"><span>Your public links</span><small>Manage</small></button>
+        <button class="setting-item" data-setting="feedback" type="button"><span>Send feedback</span></button>
+        <button class="setting-item" data-setting="help" type="button"><span>Help</span></button>
+        <button class="setting-item" data-setting="location" type="button"><span>Location</span><small id="locationSummary">Automatic</small></button>
+        <button class="setting-item" data-setting="history" type="button"><span>Gemini history</span><small>Studio chat</small></button>
+      </section>
+      <section class="settings-group"><h3>Studio</h3>
+        <div class="settings-section"><div class="setting-label">Backend status</div><div class="status-line"><span id="backendStatusDot" class="status-dot" aria-hidden="true"></span><output id="backendStatus" aria-live="polite">Not checked</output><button id="checkBackend" type="button" class="quiet-button">Check</button></div></div>
+        <div class="settings-section settings-actions"><button id="clearChat" type="button">Clear chat history</button><button id="clearNotes" type="button">Clear saved notes</button></div>
+        <p class="settings-note">Live chat uses <code>GEMINI_API_KEY</code>. Image Studio uses <code>GEMINI_API_KEY</code> or <code>OPENAI_API_KEY</code> on the Netlify server.</p>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="settingsDetail" class="settings-dialog detail-dialog" aria-labelledby="detailTitle">
+    <div class="settings-header"><h2 id="detailTitle"></h2><button id="detailClose" type="button" aria-label="Close details">×</button></div>
+    <div id="detailBody" class="detail-body"></div>
+  </dialog>
+  <aside id="debugPanel" class="debug-panel" hidden aria-label="Developer activity"><strong>Studio activity</strong><pre id="debugLog"></pre><button id="debugClear" type="button">Clear log</button></aside>
+  <div id="toast" role="status" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
